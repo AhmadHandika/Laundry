@@ -1,0 +1,53 @@
+/* ===== GLOBAL ===== */
+body {
+    background-color: #f8fafc;
+}
+
+/* ===== NAVBAR ===== */
+.main-header {
+    background-color: #e0f2fe !important;
+    border-bottom: 1px solid #bae6fd;
+}
+
+.main-header .nav-link {
+    color: #0f172a !important;
+}
+
+/* ===== SIDEBAR ===== */
+.main-sidebar {
+    background-color: #2563eb !important;
+}
+
+.main-sidebar .brand-link {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+}
+
+.nav-sidebar .nav-link {
+    color: #e0f2fe !important;
+}
+
+.nav-sidebar .nav-link.active {
+    background-color: #60a5fa !important;
+    color: #ffffff !important;
+}
+
+.nav-sidebar .nav-link:hover {
+    background-color: #3b82f6 !important;
+    color: #ffffff !important;
+}
+
+/* ===== CONTENT ===== */
+.content-wrapper {
+    background-color: #ffffff;
+}
+
+.small-box {
+    border-radius: 16px;
+}
+
+/* ===== CARD ===== */
+.card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.05);
+}
