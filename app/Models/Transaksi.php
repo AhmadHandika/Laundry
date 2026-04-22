@@ -18,13 +18,13 @@ class Transaksi extends Model
         
     ];
 
-    public function pelanggan()
-    {
-        return $this->belongsTo(Pelanggan::class);
-    }
+        public function pelanggan()
+{
+    return $this->belongsTo(Pelanggan::class, 'pelanggan_id');
+}
 
-    public function service()
-    {
-        return $this->belongsTo(Service::class);
-    }
+public function service()
+{
+    return $this->belongsTo(Service::class, 'service_id');
+}
 }

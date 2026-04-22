@@ -11,12 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('members', function (Blueprint $table) {
-            $table->id();
-            $table->string('nama_member');
-            $table->string('no_hp')->unique();
-            $table->string('alamat');
-            $table->timestamps();
+        Schema::table('transaksis', function (Blueprint $table) {
+            Schema::table('transaksis', function (Blueprint $table) {
+    $table->integer('total')->nullable();
+});
         });
     }
 
@@ -25,6 +23,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('members');
+        Schema::table('transaksis', function (Blueprint $table) {
+            //
+        });
     }
 };

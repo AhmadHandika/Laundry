@@ -11,6 +11,9 @@
     <div class="card-header">
         <a href="{{ route('transaksi.create') }}" class="btn btn-primary">
             <i class="fas fa-plus"></i> Tambah Transaksi
+            <a href="{{ route('transaksi.cetak-pdf') }}" class="btn btn-danger btn-sm" target="_blank">
+                    <i class="fas fa-file-pdf"></i> Cetak PDF
+                </a>
         </a>
     </div>
 
@@ -37,9 +40,17 @@
                     <td>{{ $transaksi->berat }}</td>
                     <td>Rp {{ number_format($transaksi->total_harga) }}</td>
                     <td>
-                        <a  href="{{ route('transaksi.edit', $transaksi->id) }}"
-                            class="btn btn-warning btn-sm">
-                        <i  class="fas fa-edit"></i>
+                        
+                    <a href="{{ route('transaksi.edit', $transaksi->id) }}" class="btn btn-warning btn-sm" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <form action="{{ route('transaksi.destroy', $transaksi->id) }}" method="POST" style="display: inline-block;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')" title="Hapus">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
                         </a>
                     </td>
 

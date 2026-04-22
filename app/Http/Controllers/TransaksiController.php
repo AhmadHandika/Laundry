@@ -6,6 +6,7 @@ use App\Models\Transaksi;
 use App\Models\Pelanggan;
 use App\Models\Service;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf; // Import Facade PDF
 
 class TransaksiController extends Controller
 {
@@ -66,28 +67,48 @@ class TransaksiController extends Controller
 
     public function update(Request $request, $id)
 {
-        $request->validate([
-            'pelanggan_id' => 'required',
-            'service_id' => 'required',
-            'berat' => 'required|numeric|min:1',
-            'status' => 'required',
+    $request->validate([
+        'pelanggan_id' => 'required',
+        'service_id' => 'required',
+        'berat' => 'required|numeric|min:1',
+        'status' => 'required',
     ]);
 
-        $transaksi = Transaksi::findOrFail($id);
-        $service = Service::findOrFail($request->service_id);
+    $transaksi = Transaksi::findOrFail($id);
+    $service = Service::findOrFail($request->service_id);
 
-        $transaksi->update([
-            'pelanggan_id' => $request->pelanggan_id,
-            'service_id' => $request->service_id,
-            'berat' => $request->berat,
-            'total_harga' => $service->harga * $request->berat,
-            'status' => $request->status,
-            'catatan' => $request->catatan,
+    $transaksi->update([
+        'pelanggan_id' => $request->pelanggan_id,
+        'service_id' => $request->service_id,
+        'berat' => $request->berat,
+        'total_harga' => $service->harga * $request->berat,
+        'status' => $request->status,
+        'catatan' => $request->catatan,
     ]);
 
     return redirect()->route('transaksi.index')
         ->with('success', 'Transaksi berhasil diupdate');
+} 
+
+public function destroy($id)
+{
+    $transaksi = Transaksi::findOrFail($id);
+    $transaksi->delete();
+
+    return redirect()->route('transaksi.index')
+        ->with('success', 'Data transaksi berhasil dihapus');
 }
+
+public function cetakPdf()
+{
+    $transaksis = Transaksi::with(['pelanggan', 'service'])->get();
+
+    $pdf = Pdf::loadView('transaksi.pdf', compact('transaksis'))
+              ->setPaper('a4', 'landscape');
+
+    return $pdf->stream('laporan-data-transaksi.pdf');
+}
+
 
  
 }

@@ -25,6 +25,7 @@ Route::get('/dashboard', function () {
     Route::get('/service/cetak-pdf', [ServiceController::class, 'cetakPdf'])->name('service.cetak-pdf');
     Route::get('/pelanggan/cetak-pdf', [PelangganController::class, 'cetakPdf'])->name('pelanggan.cetak-pdf');
     Route::get('/member/cetak-pdf', [MemberController::class, 'cetakPdf'])->name('member.cetak-pdf');
+    Route::get('/transaksi/cetak-pdf', [TransaksiController::class, 'cetakPdf'])->name('transaksi.cetak-pdf');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('service',ServiceController::class);
     Route::resource('pelanggan',PelangganController::class);
